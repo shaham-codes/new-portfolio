@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080808" />
+    <script>
+      // Apply the chosen palette before the first paint, even while the app loads.
+      let palette = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      try {
+        const saved = localStorage.getItem('theme')
+        if (saved === 'light' || saved === 'dark') palette = saved
+      } catch {}
+      document.documentElement.dataset.theme = palette
+      document.querySelector('meta[name="theme-color"]').content =
+        palette === 'light' ? '#F4F4F2' : '#080808'
+    </script>
+    <style>
+      html {
+        background: #080808;
+      }
+      html[data-theme='light'] {
+        background: #f4f4f2;
+      }
+    </style>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

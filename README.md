@@ -1,0 +1,91 @@
+# Mohammed Shaham — Creative AI Frontend Developer
+
+Personal portfolio for a frontend developer in Kottakkal, Kerala. The portfolio presents AI engineering as a future direction. The site includes four case studies, two smaller concepts, an interactive development workflow and personal photographs.
+
+[Dark desktop](docs/screenshots/hero-1440.png) · [Light desktop](docs/screenshots/hero-light-1440.png) · [Dark mobile](docs/screenshots/hero-390.png) · [Light mobile](docs/screenshots/hero-light-390.png) · [Project showcase](docs/screenshots/work-1440.png)
+
+## Local development
+
+Use Node.js 22.12+ or a newer supported release and npm. From the project root run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. On Windows, `npm.cmd` also works from PowerShell. Stop the server with Ctrl+C in that terminal.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Run the local Vite server |
+| `npm run lint` | Check JavaScript and JSX |
+| `npm run build` | Create the static site in `dist/` |
+| `npm run preview` | Serve the most recent production build locally |
+
+## Structure
+
+```text
+src/
+  components/
+    layout/     navigation and theme controls
+    motion/     signature opening and scroll effects
+    ui/         common actions, signature, project artwork
+  data/         identity, content, visibility and media paths
+  hooks/        motion loading and cleanup
+  pages/        home and project case studies
+  sections/     editorial content, showcase and lightbox
+  styles/       layout, themes, learning sections and projects
+public/
+  fonts/        self-hosted WOFF2 fonts and licenses
+  images/       optimized photos, objects and future screenshots
+  resume/       location for a real PDF
+docs/
+  screenshots/  rendered desktop and mobile views
+  imagery.md    asset origins, edit prompts and brand notes
+```
+
+React, React Router and Vite handle the application. Tailwind utilities complement the editorial CSS. Lucide supplies UI icons. The type system uses Inter for display type, Manrope for prose and IBM Plex Mono for metadata.
+
+## Content guide
+
+| File under `src/data` | Contents |
+| --- | --- |
+| `profile.js` | Name, wordmark, headline lines, biography, education, location, email, social profiles, photos, signature strokes, resume path and search metadata |
+| `siteConfig.js` | Edition, production origin and section visibility |
+| `projects.js` | Project groups, statuses, case-study notes, verified stacks, links and screenshots |
+| `skills.js` | Capabilities, grouped tools, workflow examples and public repositories |
+| `journey.js` | Education, learning, goals, photo positions and future interests |
+| `gallery.js` | Lightbox pictures and interests |
+| `certificates.js` | Optional credentials |
+
+### Add project screenshots and live URLs
+
+1. Put real screenshots under `public/images/projects/`. Use WebP or AVIF where practical. Redact account details, credentials and private data. A wide first image fits the cover best.
+2. In the relevant record in `projects.js`, add objects with `src` and descriptive `alt` to `images`. Use a public path beginning with `/images/projects/`. The first entry automatically replaces the labelled poster in both the showcase and case study. Subsequent images appear below the case-study notes.
+3. Fill `live` with the working HTTPS deployment and `github` with the public repository. Empty strings hide the corresponding links. The league has no supplied deployment or repository. Its summary is limited to the author's supplied scope.
+4. Confirm feature descriptions against the implementation. The groups are `featured`, `building` and `concept`. Records with a unique `slug` have a route at `/work/<slug>`. Concepts currently have no detail routes.
+
+### Resume and certificates
+
+- Copy the real PDF into `public/resume/`. Set `profile.resume` to the matching public path, for example `/resume/mohammed-shaham.pdf`. Leave the field empty until the file exists. Test the download from both the header and footer.
+- Put certificate images under `public/images/certificates/`. Add objects with `title`, `issuer`, `date`, `image` and optional verification `url` to `certificates.js`. Enable `sections.certificates` in `siteConfig.js`. Both the switch and at least one record are required.
+
+### Photography and brand
+
+- The three personal originals and the edited hero are in `public/images/profile/`. The hero is an AI-assisted monochrome variation of the outdoor photo. The full-body photograph remains available in the gallery. To change the hero, replace the two hero assets or point `photos.hero` to a different local pair and update its alt text. Review the mobile and desktop crops.
+- The hero has a 640px wide small version and a 1122px main image. The professional portrait uses 560px and 1107px widths. The gallery uses 560px and 960px widths. Update width descriptors when exporting different sizes. Preserve the aspect ratio and remove location metadata from new photos.
+- Add personal pictures to `public/images/gallery/` and append entries with `title`, `src`, `alt` and optional `small` to `gallery.js`. The order determines gallery and lightbox order. Full color is retained inside the viewer.
+- The public mark is a custom SVG variation of the supplied handwriting. Change `profile.signature.viewBox` and its `strokes` in pen order to revise it. Use brand artwork instead of a private signing specimen. See [image sources and prompts](docs/imagery.md).
+
+### Themes, motion and accessibility
+
+The inline theme bootstrap in `index.html` checks local storage and then system preference before paint. The theme toggle persists `theme` across visits. Color values and layout rules live in `src/styles/base.css`. The native scrolling system respects reduced motion. The intro skips direct anchors and uses the session storage key `brand-intro`. A fresh session plays the multi-stroke signature followed by the masked hero reveal, finishing at 1.42 seconds.
+
+GSAP and ScrollTrigger load on first scroll or direct anchor navigation. IntersectionObserver triggers one-time text and image reveals. The gallery uses a native modal dialog with arrow keys, Escape, swipe and focus return. Clipboard access requires localhost or HTTPS. The email link is available independently.
+
+## Deployment
+
+1. Set `site.origin` to the real HTTPS origin without a trailing slash for absolute Open Graph links. Vite builds the title, description and sharing metadata from the profile. No domain is assumed by default.
+2. Run lint and build. Deploy **only `dist/`** at the site root. No server-side API or secret is needed. All files in `public/` are copied into the build.
+3. Serve static files first, then rewrite unrecognized page paths to `/index.html` with HTTP 200. The included `public/_redirects` handles this on Netlify.
+4. Test direct refreshes on `/work/betterinu-football-league`, `/work/netflix-clone`, `/work/user-admin` and `/work/sportify`. Confirm project and contact destinations, copy email, lightbox controls, theme persistence and reduced motion on the deployed site.
