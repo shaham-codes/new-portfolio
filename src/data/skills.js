@@ -1,24 +1,29 @@
+import { aiDirections } from './journey'
+
 export const capabilities = [
   {
-    title: 'Frontend Development',
+    layout: 'visual-lead',
+    title: 'Frontend Engineering',
     description:
-      'Building responsive, interactive and accessible web interfaces using React and JavaScript.',
+      'Building responsive interfaces in React and JavaScript, with attention to accessibility, application state and how screens connect to APIs.',
     image: '/images/objects/computer.webp',
     small: '/images/objects/computer-small.webp',
     alt: 'Retro desktop computer with a curved glass screen',
-    tags: ['React', 'JavaScript', 'Accessibility'],
+    tags: ['Interfaces', 'State', 'APIs'],
   },
   {
+    layout: 'split-right',
     title: 'AI-Assisted Development',
     description:
-      'Exploring how AI can improve planning, prototyping, development, debugging and software delivery.',
+      'Using AI to explore approaches, prototype and investigate bugs, then reviewing and testing the changes myself.',
     image: '/images/objects/system.webp',
     small: '/images/objects/system-small.webp',
     alt: 'Machined metal plates aligned in an exploded view',
     tags: ['Planning', 'Prototyping', 'Debugging'],
   },
   {
-    title: 'Creative Design',
+    layout: 'split-left',
+    title: 'Creative Development',
     description:
       'Experimenting with typography, visual storytelling, interface design and cinematic digital experiences.',
     image: '/images/objects/puzzle.webp',
@@ -26,31 +31,38 @@ export const capabilities = [
     alt: 'Interlocking beams forming a geometric puzzle',
     tags: ['Type', 'Layout', 'Motion'],
   },
-  {
-    title: 'Application Development',
-    description:
-      'Developing a practical understanding of application architecture, state management, APIs and backend systems.',
-    tags: ['State', 'APIs', 'Backend'],
-  },
 ]
 
 export const skills = [
   {
-    category: 'Frontend',
-    tools: ['HTML', 'CSS', 'JavaScript', 'React', 'Redux Toolkit', 'React Router', 'Tailwind CSS'],
+    category: 'Frontend foundations',
+    tools: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React',
+      'Redux Toolkit',
+      'React Router',
+      'Tailwind CSS',
+    ],
   },
-  { category: 'Backend learning', tools: ['Python', 'FastAPI', 'REST API integration'] },
-  { category: 'Development tools', tools: ['Git', 'GitHub'] },
   {
-    category: 'AI-assisted development tools',
+    category: 'Backend learning',
+    tools: ['Python', 'FastAPI', 'REST API integration'],
+  },
+  { category: 'Development & design tools', tools: ['Git', 'GitHub', 'Figma'] },
+  {
+    category: 'AI-assisted tools',
     tools: ['ChatGPT', 'Codex', 'Claude', 'Gemini', 'Cursor', 'Lovable', 'v0'],
   },
-  { category: 'Design tools', tools: ['Figma'] },
+  { category: 'Future AI learning', tools: aiDirections },
 ]
 
 export const workflow = {
   description:
-    'AI is part of my creative and development process. I use it to explore ideas, understand unfamiliar concepts, prototype interfaces and improve the way I build software.',
+    'I use AI to explore ideas and understand unfamiliar code. I decide what to build, review each change and verify the result in the browser.',
+  portfolioExample:
+    'This portfolio uses separate slots for real desktop and mobile screenshots. Their layout, keyboard navigation and behaviour in both themes can be checked before any project images are added.',
   steps: [
     {
       name: 'Idea',
@@ -70,7 +82,7 @@ export const workflow = {
     {
       name: 'Build',
       example:
-        'Codex or Cursor can help draft a component. I review the changes and check how they fit into the rest of the application.',
+        'Codex or Cursor can help draft a component. I read the diff, check how it fits into the application and make sure I can explain the result.',
     },
     {
       name: 'Debug',
@@ -80,7 +92,7 @@ export const workflow = {
     {
       name: 'Test',
       example:
-        'Codex can suggest cases I might have missed. I decide what the expected behavior should be and run the checks.',
+        'Codex can suggest cases I might have missed. I define the expected behaviour and run the checks with the keyboard and across screen sizes.',
     },
     {
       name: 'Improve',

@@ -1,152 +1,171 @@
-import { useState, useEffect, useRef } from 'react'
-import { ArrowUpRight, CodeXml, GitBranch, PenTool, Server, Sparkles } from 'lucide-react'
+import { useState } from 'react'
+import {
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  CodeXml,
+  GitBranch,
+  Server,
+  Sparkles,
+  Compass,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { site } from '../data/siteConfig'
 import { profile } from '../data/profile'
 import { capabilities, skills, repositories, workflow } from '../data/skills'
-import { journey, vision } from '../data/journey'
+import { journey } from '../data/journey'
 import { certificates } from '../data/certificates'
-import { Tag } from '../components/ui/Elements'
 import '../styles/learning.css'
-
-function number(i) {
-  return String(i + 1).padStart(2, '0')
-}
-
-// A metal relief of three application windows, independent of the project previews.
-function InterfaceLayers() {
-  return (
-    <svg
-      viewBox="0 0 540 540"
-      role="img"
-      aria-label="Three sculpted application windows stacked in perspective"
-    >
-      <defs>
-        <linearGradient id="alloy" x1="0" y1="0" x2="1" y2=".7">
-          <stop stopColor="#747474" />
-          <stop offset=".22" stopColor="#f3f3f3" />
-          <stop offset=".43" stopColor="#989898" />
-          <stop offset=".74" stopColor="#dedede" />
-          <stop offset="1" stopColor="#fff" />
-        </linearGradient>
-        <linearGradient id="edge" x2="0" y2="1">
-          <stop stopColor="#ddd" />
-          <stop offset=".04" stopColor="#777" />
-          <stop offset=".85" stopColor="#181818" />
-          <stop offset=".95" stopColor="#666" />
-          <stop offset="1" stopColor="#292929" />
-        </linearGradient>
-        <linearGradient id="glass" x2="1" y2="1">
-          <stop stopColor="#060606" />
-          <stop offset=".55" stopColor="#313131" />
-          <stop offset=".55" stopColor="#191919" />
-          <stop offset="1" stopColor="#020202" />
-        </linearGradient>
-        <g id="metal-window">
-          <rect x="8" y="-8" width="314" height="248" rx="12" fill="url(#edge)" stroke="#757575" />
-          <rect x="3" y="-3" width="314" height="248" rx="12" fill="url(#edge)" />
-          <rect width="314" height="248" rx="11" fill="url(#alloy)" stroke="#eee" strokeWidth="2" />
-          <circle cx="22" cy="17" r="5" />
-          <circle cx="39" cy="17" r="5" />
-          <circle cx="56" cy="17" r="5" />
-          <rect x="237" y="14" width="62" height="6" rx="3" />
-          <rect x="10" y="34" width="294" height="204" rx="4" fill="url(#glass)" stroke="#f3f3f3" />
-        </g>
-      </defs>
-      {[0, 1, 2].map((i) => (
-        <g
-          key={i}
-          transform={'translate(' + (181 - i * 70) + ' ' + (53 + i * 62) + ') skewY(12)'}
-          fill="#0b0b0b"
-        >
-          <use href="#metal-window" />
-          {i === 2 && (
-            <g>
-              <path d="M35 72h94m-94 15h112m-112 15h68" stroke="url(#alloy)" strokeWidth="6" />
-              <path d="M35 146h105m-105 9h125m-125 9h93" stroke="#777" strokeWidth="3" />
-              <rect x="35" y="195" width="58" height="17" fill="#eaeaea" />
-              {Array.from({ length: 9 }, (_, j) => (
-                <ellipse
-                  key={j}
-                  cx={213 + j * 5}
-                  cy={150 - j * 4}
-                  rx="42"
-                  ry="53"
-                  transform="rotate(29 234 132)"
-                  fill="url(#glass)"
-                  stroke="url(#alloy)"
-                  strokeWidth="3"
-                />
-              ))}
-            </g>
-          )}
-        </g>
-      ))}
-    </svg>
-  )
-}
 
 export function Capabilities() {
   return (
-    <section className="shell block-pad practices" aria-label="What I do">
-      {capabilities.map((item, i) => (
-        <article key={item.title}>
-          <div className="practice-visual" data-clip>
-            {item.image ? (
-              <img
-                src={item.image}
-                srcSet={item.small ? item.small + ' 420w, ' + item.image + ' 712w' : undefined}
-                sizes="(max-width:760px) 76vw, 40vw"
-                loading="lazy"
-                alt={item.alt}
-              />
-            ) : (
-              <InterfaceLayers />
-            )}
-          </div>
-          <div className="practice-copy" data-rise>
-            <Tag>What I do / {number(i)}</Tag>
-            <h2>{item.title}</h2>
-            <p>{item.description}</p>
-            <ul className="mono flex flex-wrap gap-x-5 gap-y-2">
-              {item.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-          </div>
-        </article>
-      ))}
+    <section
+      className="block-pad capabilities"
+      aria-labelledby="capabilities-title"
+      id="capabilities"
+    >
+      <div className="shell">
+        <h2 id="capabilities-title" className="section-title">
+          Creative capabilities
+        </h2>
+        <div className="practices">
+          {capabilities.map((item) => (
+            <article key={item.title} className={'practice ' + item.layout}>
+              <div className="practice-visual" data-reveal>
+                <img
+                  src={item.image}
+                  srcSet={item.small + ' 420w, ' + item.image + ' 712w'}
+                  sizes="(max-width: 580px) 52vw, (max-width: 900px) 42vw, 32vw"
+                  width="712"
+                  height="712"
+                  loading="lazy"
+                  alt={item.alt}
+                />
+              </div>
+              <div className="practice-copy">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <p className="mono">{item.tags.join(' / ')}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }
 
-const skillIcons = [CodeXml, Server, GitBranch, Sparkles, PenTool]
+const skillIcons = [CodeXml, Server, GitBranch, Sparkles, Compass]
+const toolLogos = {
+  HTML: 'html5',
+  CSS: 'css',
+  JavaScript: 'javascript',
+  React: 'react',
+  'Redux Toolkit': 'redux',
+  'Tailwind CSS': 'tailwindcss',
+  Python: 'python',
+  Git: 'git',
+  GitHub: 'github',
+  Figma: 'figma',
+}
 
 export function Skills() {
   return (
-    <section className="shell block-pad tool-index">
-      <Tag>Technical skills</Tag>
-      <h2 className="section-title" data-rise>
-        Tools I work with.
-      </h2>
-      <ol>
-        {skills.map(({ category, tools }, i) => {
-          const Icon = skillIcons[i]
-          return (
-            <li key={category}>
-              <span className="mono">{number(i)}</span>
-              <h3>
-                {Icon && <Icon aria-hidden="true" />}
-                {category}
-              </h3>
-              <ul>
-                {tools.map((tool) => (
-                  <li key={tool}>{tool}</li>
-                ))}
-              </ul>
-            </li>
-          )
-        })}
-      </ol>
+    <section
+      className="tool-index block-pad"
+      id="skills"
+      aria-labelledby="skills-title"
+    >
+      <div className="shell">
+        <div className="skills-heading">
+          <h2 className="section-title" id="skills-title">
+            Technical skills
+          </h2>
+          {site.sections.repositories && profile.github && (
+            <a className="inline-action" href={profile.github}>
+              GitHub profile <ArrowUpRight size={18} />
+            </a>
+          )}
+        </div>
+        <div className="skills-grid">
+          <ul className="skills-list">
+            {skills.map(({ category, tools }, i) => {
+              const Icon = skillIcons[i]
+              return (
+                <li key={category}>
+                  <h3>
+                    <Icon size={18} aria-hidden="true" />
+                    {category}
+                  </h3>
+                  <ul>
+                    {tools.map((tool) => (
+                      <li key={tool}>
+                        {toolLogos[tool] && (
+                          <span
+                            aria-hidden="true"
+                            className="tool-logo"
+                            style={{
+                              '--tool-logo':
+                                'url(/images/tech/' + toolLogos[tool] + '.svg)',
+                            }}
+                          />
+                        )}
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              )
+            })}
+          </ul>
+          {site.sections.repositories &&
+            repositories.some((item) => item.url) && (
+              <aside
+                className="practice-git"
+                aria-label="Problem-solving repositories"
+              >
+                <p className="mono">Learning in public</p>
+                {repositories
+                  .filter((item) => item.url)
+                  .map((item) => (
+                    <div key={item.name}>
+                      <h3>Problem solving</h3>
+                      <p>{item.description}</p>
+                      <a href={item.url} className="inline-action">
+                        View repository <ArrowUpRight size={17} />
+                      </a>
+                      <p className="repo-name">{item.name}</p>
+                    </div>
+                  ))}
+              </aside>
+            )}
+        </div>
+        {site.sections.certificates && certificates.length > 0 && (
+          <section className="credentials">
+            <h3>Certificates</h3>
+            {certificates.map((item) => (
+              <article key={item.title}>
+                {item.image && (
+                  <img
+                    loading="lazy"
+                    src={item.image}
+                    alt={item.title + ' certificate'}
+                  />
+                )}
+                <h4>{item.title}</h4>
+                <p>
+                  {item.issuer} · {item.date}
+                </p>
+                {item.url && (
+                  <a href={item.url} className="inline-action">
+                    Verify certificate <ArrowUpRight size={17} />
+                  </a>
+                )}
+              </article>
+            ))}
+          </section>
+        )}
+      </div>
     </section>
   )
 }
@@ -155,226 +174,127 @@ export function Workflow() {
   const [step, setStep] = useState(0)
   const count = workflow.steps.length
   const current = workflow.steps[step]
+  function move(event, index) {
+    const increment = {
+      ArrowRight: 1,
+      ArrowDown: 1,
+      ArrowLeft: -1,
+      ArrowUp: -1,
+    }[event.key]
+    if (!increment) return
+    event.preventDefault()
+    const next = (index + increment + count) % count
+    setStep(next)
+    document.getElementById('workflow-step-' + next)?.focus()
+  }
   return (
-    <section className="paper block-pad">
+    <section
+      className="paper block-pad"
+      id="workflow"
+      aria-labelledby="workflow-title"
+    >
       <div className="shell process">
         <div className="process-title">
-          <Tag>Development process</Tag>
-          <h2 className="section-title" data-stagger>
-            <span className="mask">
-              <span>Human ideas.</span>
-            </span>
-            <span className="mask">
-              <span>AI-assisted</span>
-            </span>
-            <span className="mask">
-              <span>execution.</span>
-            </span>
+          <p className="mono">Development process</p>
+          <h2 className="section-title" id="workflow-title">
+            AI development workflow
           </h2>
           <p>{workflow.description}</p>
+          <div className="workflow-example">
+            <p className="mono">In practice</p>
+            <p>{workflow.portfolioExample}</p>
+            {site.sections.work && (
+              <Link to="/#work" className="inline-action">
+                Explore the portfolio work <ArrowUpRight size={17} />
+              </Link>
+            )}
+          </div>
         </div>
-        <div className="process-loop" data-rise>
-          <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor">
-            <circle cx="50" cy="50" r="35" strokeWidth=".28" />
+        <div className="process-controls">
+          <ol aria-label="Workflow steps">
             {workflow.steps.map(({ name }, i) => (
-              <path
-                key={name}
-                d="M48 13L50 15L48 17"
-                strokeWidth=".6"
-                transform={'rotate(' + ((i + 0.5) * 360) / count + ' 50 50)'}
-              />
-            ))}
-          </svg>
-          <strong>
-            Human
-            <br /> judgment
-          </strong>
-          <ol aria-label="Workflow examples">
-            {workflow.steps.map(({ name }, i) => {
-              const angle = (i * 2 * Math.PI) / count
-              return (
-                <li
-                  key={name}
-                  style={{
-                    left: 50 + 35 * Math.sin(angle) + '%',
-                    top: 50 - 35 * Math.cos(angle) + '%',
-                  }}
+              <li key={name}>
+                <button
+                  type="button"
+                  id={'workflow-step-' + i}
+                  aria-pressed={i === step}
+                  aria-controls="process-note"
+                  onClick={() => setStep(i)}
+                  onKeyDown={(event) => move(event, i)}
                 >
-                  <button
-                    type="button"
-                    aria-pressed={i === step}
-                    aria-controls="process-note"
-                    onClick={() => setStep(i)}
-                  >
-                    <span>{name}</span>
-                  </button>
-                </li>
-              )
-            })}
+                  <span className="mono">{String(i + 1).padStart(2, '0')}</span>
+                  {name}
+                </button>
+              </li>
+            ))}
           </ol>
-        </div>
-        <div id="process-note" aria-live="polite" aria-atomic="true">
-          <h3 className="mono">
-            Example {number(step)} / {current.name}
-          </h3>
-          <p key={current.name}>{current.example}</p>
+          <div className="process-panel">
+            <div id="process-note" aria-live="polite" aria-atomic="true">
+              <div key={current.name} className="process-note">
+                <h3>{current.name}</h3>
+                <p>{current.example}</p>
+              </div>
+            </div>
+            <div className="process-arrows">
+              <button
+                type="button"
+                className="circle"
+                aria-label="Previous workflow step"
+                onClick={() => setStep((step - 1 + count) % count)}
+              >
+                <ArrowLeft size={20} />
+              </button>
+              <button
+                type="button"
+                className="circle"
+                aria-label="Next workflow step"
+                onClick={() => setStep((step + 1) % count)}
+              >
+                <ArrowRight size={20} />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  )
-}
-
-export function PublicWork() {
-  return (
-    <>
-      {site.sections.repositories && profile.github && (
-        <section className="shell block-pad practice-git">
-          <div>
-            <Tag>Problem solving</Tag>
-            <h2 className="section-title" data-rise>
-              Learning in public.
-            </h2>
-            <a className="inline-action" href={profile.github}>
-              View GitHub Profile <ArrowUpRight aria-hidden="true" />
-            </a>
-          </div>
-          <div>
-            {repositories
-              .filter((item) => item.url)
-              .map((item) => (
-                <article key={item.name}>
-                  <span className="mono">{item.technology}</span>
-                  <h3>{item.name}</h3>
-                  <p>{item.description}</p>
-                  <a href={item.url} className="inline-action">
-                    View repository <ArrowUpRight aria-hidden="true" />
-                  </a>
-                </article>
-              ))}
-          </div>
-        </section>
-      )}
-      {site.sections.certificates && certificates.length > 0 && (
-        <section className="shell block-pad credentials">
-          <h2 className="section-title" data-rise>
-            Certificates.
-          </h2>
-          <div className="grid sm:grid-cols-2 gap-8">
-            {certificates.map((item) => (
-              <article key={item.title}>
-                {item.image && (
-                  <img loading="lazy" src={item.image} alt={item.title + ' certificate'} />
-                )}
-                <h3>{item.title}</h3>
-                <p>
-                  {item.issuer} · {item.date}
-                </p>
-                {item.url && (
-                  <a href={item.url} className="inline-action">
-                    Verify certificate <ArrowUpRight aria-hidden="true" />
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-    </>
   )
 }
 
 export function Journey() {
-  const [active, setActive] = useState(0)
-  const list = useRef(null)
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) setActive(Number(entry.target.dataset.index))
-      },
-      { rootMargin: '-42% 0px -42% 0px' },
-    )
-    Array.from(list.current.children).forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
   return (
-    <section className="block-pad milestones" id="journey">
-      <div className="shell">
-        <Tag>Education &amp; journey</Tag>
-        <h2 className="section-title" data-rise>
-          Becoming better.
-        </h2>
-        <div className="milestone-grid">
-          <div className="milestone-strip" aria-hidden="true">
-            {journey.map(({ title, photo, position }, i) => (
-              <div key={title} className={i === active ? 'lit' : ''}>
-                <img
-                  alt=""
-                  loading="lazy"
-                  src={photo.small || photo.src}
-                  style={{ objectPosition: position }}
-                />
-              </div>
-            ))}
-          </div>
-          <ol ref={list}>
-            {journey.map((item, i) => (
-              <li key={item.title} data-index={i} className={i === active ? 'lit' : ''}>
-                <img
-                  src={item.photo.small || item.photo.src}
-                  loading="lazy"
-                  alt=""
-                  style={{ objectPosition: item.position }}
-                />
-                <h3>
-                  <button
-                    type="button"
-                    aria-pressed={active === i}
-                    onClick={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                  >
-                    <span className="mono">{item.date}</span>
-                    {item.title}
-                  </button>
-                </h3>
-                <p>{item.description}</p>
-                {item.areas && (
-                  <ul>
-                    {item.areas.map((area) => (
-                      <li key={area}>{area}</li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ol>
+    <section
+      className="block-pad milestones"
+      id="journey"
+      aria-labelledby="journey-title"
+    >
+      <div className="shell milestone-grid">
+        <div>
+          <p className="mono">Education &amp; ambitions</p>
+          <h2 className="section-title" id="journey-title">
+            Developer journey
+          </h2>
         </div>
-        <p className="milestone-quote" data-rise>
-          {profile.statement}
-        </p>
+        <ol>
+          {journey.map((item) => (
+            <li key={item.title}>
+              <p className="mono">{item.date}</p>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                {item.photo && (
+                  <img
+                    src={item.photo.src}
+                    alt={item.photo.alt}
+                    width={item.photo.width}
+                    height={item.photo.height}
+                    loading="lazy"
+                  />
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-    </section>
-  )
-}
-
-export function Vision() {
-  return (
-    <section className="shell block-pad horizon">
-      <div>
-        <Tag>Future interests</Tag>
-        <h2 className="section-title" data-rise>
-          What&apos;s next?
-        </h2>
-        <p>{vision.description}</p>
-      </div>
-      <ol>
-        {vision.interests.map((interest, i) => (
-          <li key={interest}>
-            <span className="mono">{number(i)}</span>
-            {interest}
-          </li>
-        ))}
-      </ol>
     </section>
   )
 }

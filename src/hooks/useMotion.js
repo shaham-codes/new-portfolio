@@ -4,13 +4,16 @@ export function useMotion() {
   useEffect(() => {
     let disposed = false
     let cleanup
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     function load() {
-      import('../components/motion/scroll').then(({ startMotion }) => {
-        if (!disposed) cleanup = startMotion()
-      })
+      import('../components/motion/scroll')
+        .then(({ startMotion }) => {
+          if (!disposed) cleanup = startMotion()
+        })
+        .catch(() => {
+          // The page stays visible and operable when optional motion is unavailable.
+        })
     }
-    if (location.hash) load()
+    if (window.location.hash || window.scrollY > 0) load()
     else window.addEventListener('scroll', load, { once: true, passive: true })
     return () => {
       disposed = true

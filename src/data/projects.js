@@ -1,5 +1,5 @@
-// For each case study, add real screenshots to images as { src, alt }.
-// The first image becomes the cover. Empty image lists show a labelled poster.
+// Set screens.desktop, screens.mobile and optional screens.details to real images
+// with { src, alt, width, height }. Empty slots show labelled placeholders.
 export const projects = [
   {
     slug: 'betterinu-football-league',
@@ -9,46 +9,50 @@ export const projects = [
     category: 'Sports platform',
     status: 'Completed',
     description:
-      'An interactive digital platform designed for an institutional football league, bringing team information, fixtures, standings and tournament management into a unified experience.',
-    notes: [
-      {
-        title: 'The brief',
-        copy: 'A football league gives people a reason to return throughout a season. Before a match, the first question is who plays next. After the final whistle, it’s how the result changes the table.',
-      },
-      {
-        title: 'Two perspectives',
-        copy: 'The project brings those questions together with the needs of the people organising the tournament. The public side of the brief centres on following a team, while the organisational side centres on running the competition.',
-      },
-    ],
+      'A digital platform for an institutional football league, bringing teams, fixtures, standings and tournament management together.',
+    study: {
+      problem:
+        'Supporters return throughout a season with different questions. Before a match, they want to know who plays next. After the final whistle, they want to see how the result changes the table.',
+      scope:
+        'The brief separates two needs: following the competition as a supporter and running it as an organiser. The public and organisational views are distinct parts of the project scope.',
+    },
     stack: [],
-    poster: 'BFL',
-    images: [],
+    screens: {},
     github: '',
     live: '',
   },
   {
     slug: 'netflix-clone',
     name: 'Netflix Clone',
-    shortName: 'Netflix Clone',
     group: 'featured',
     category: 'Frontend application',
     status: 'Learning project',
+    role: 'Frontend development',
     description:
-      'A frontend development project inspired by Netflix’s content browsing experience, built as part of my practical web development journey.',
-    notes: [
-      {
-        title: 'Browsing by category',
-        copy: 'A reusable React component requests film data from TMDB. Changing the category lets the same component display rows of popular, top-rated and upcoming films.',
-      },
-      {
-        title: 'From film to trailer',
-        copy: 'Each title links to a player route using its film ID. The player requests the associated videos and embeds a YouTube clip. Firebase tracks sign-in state and the app routes visitors between the login and home screens.',
-      },
+      'A React practice project for browsing films by category and opening a trailer.',
+    study: {
+      problem:
+        'Recreate the path from finding a film to watching its trailer as a focused frontend exercise.',
+      contribution:
+        'Connected the React browsing interface and trailer route to TMDB and used Firebase to track sign-in state.',
+      features: [
+        'Firebase sign-in flow',
+        'Popular, top-rated and upcoming film rows',
+        'A trailer page with a YouTube embed',
+      ],
+      technical:
+        'A reusable row component requests a different TMDB category through its inputs. The player uses the film ID in the route to request the associated videos.',
+      learning:
+        'The project provided practice with reusable components, third-party data and navigation that responds to authentication state.',
+    },
+    flow: [
+      'Sign in',
+      'Browse film categories',
+      'Choose a title',
+      'Open the trailer player',
     ],
-    flow: ['Sign in', 'Browse film categories', 'Choose a title', 'Open the trailer player'],
     stack: ['React', 'React Router', 'Firebase', 'TMDB API', 'CSS'],
-    poster: 'NC',
-    images: [],
+    screens: {},
     github: 'https://github.com/shaham-codes/Netflix-Clone',
     live: '',
   },
@@ -59,22 +63,29 @@ export const projects = [
     group: 'featured',
     category: 'Application development',
     status: 'Learning project',
+    role: 'Frontend development',
     description:
-      'A React-based learning project focused on user management, administration interfaces, application state and authentication-related workflows.',
-    notes: [
-      {
-        title: 'Account flows',
-        copy: 'The project connects sign-up and sign-in forms to a local JSON Server API. React state holds the form values and React Router handles navigation to a dashboard.',
-      },
-      {
-        title: 'A practice dashboard',
-        copy: 'The dashboard displays the signed-in user’s name and email alongside illustrative activity data. Sign-out returns the visitor to the sign-in screen. The session logic is a client-side exercise.',
-      },
-    ],
+      'A React exercise in account flows, application state and administration interfaces.',
+    study: {
+      problem:
+        'Connect account forms and a dashboard into a complete practice flow with local data.',
+      contribution:
+        'Connected the account forms to JSON Server and used React state and routing to carry the flow from sign-up to the dashboard.',
+      features: [
+        'Local sign-up and sign-in forms',
+        'Dashboard with a user’s name and email and illustrative activity',
+        'Sign-out and return to sign-in',
+      ],
+      technical:
+        'React state holds form values, JSON Server supplies the local data and React Router handles navigation.',
+      challenges:
+        'The exercise uses client-side session logic. Production account security would require server-side session and authorisation checks.',
+      learning:
+        'The project provided practice connecting form state, API responses and navigation across multiple screens.',
+    },
     flow: ['Create an account', 'Sign in', 'View the dashboard', 'Sign out'],
     stack: ['React', 'React Router', 'Tailwind CSS', 'JSON Server'],
-    poster: 'U/A',
-    images: [],
+    screens: {},
     github: 'https://github.com/shaham-codes/user--admin',
     live: '',
   },
@@ -85,40 +96,44 @@ export const projects = [
     category: 'Sports e-commerce',
     status: 'In development',
     description:
-      'A sports-focused e-commerce project currently in development, exploring product discovery, shopping experiences, authentication and application logic.',
-    notes: [
-      {
-        title: 'The storefront',
-        copy: 'The current prototype connects a sortable product catalogue with individual product pages. Separate React contexts keep track of the cart, wishlist and signed-in customer.',
-      },
-      {
-        title: 'Still in development',
-        copy: 'The shopping flow runs against a local mock API. Sign-in and payment outcomes are simulated. Production authentication, payment processing and server-side inventory handling are still ahead.',
-      },
+      'A sports storefront prototype exploring product discovery, cart state and simulated checkout.',
+    study: {
+      problem:
+        'Connect product discovery, variant selection and checkout into a coherent storefront prototype.',
+      features: [
+        'Sortable catalogue and individual product pages',
+        'Cart and wishlist',
+        'Simulated sign-in and checkout',
+      ],
+      technical:
+        'Separate React contexts hold cart, wishlist and customer state. The shopping flow uses a local mock API.',
+      challenges:
+        'Production authentication, payments and server-side inventory handling are still ahead.',
+      learning:
+        'The prototype provides practice coordinating state across shopping screens and separating shopping concerns.',
+    },
+    flow: [
+      'Browse products',
+      'Choose a variant',
+      'Review the cart',
+      'Simulate checkout',
     ],
-    flow: ['Browse products', 'Choose a variant', 'Review the cart', 'Simulate checkout'],
     stack: ['React', 'React Router', 'Tailwind CSS', 'Axios', 'JSON Server'],
-    poster: 'Sportify',
-    images: [],
+    screens: {},
     github: '',
     live: '',
   },
   {
     name: 'Global Fan Voting Platform',
     group: 'concept',
-    category: 'Fan engagement',
-    status: 'Concept',
-    description:
-      'A product concept exploring how football supporters around the world could participate in interactive fan voting and community engagement.',
+    description: 'A fan participation and football voting concept.',
   },
   {
     name: 'AI-Powered Product',
     group: 'concept',
-    category: 'Artificial intelligence',
-    status: 'Planned',
     description:
-      'An upcoming exploration into AI-powered product development and practical generative AI applications.',
+      'A planned exploration of practical generative AI applications.',
   },
-].map((project, i) => ({ ...project, number: String(i + 1).padStart(2, '0') }))
+]
 
 export const caseStudies = projects.filter((project) => project.slug)

@@ -1,8 +1,8 @@
 # Mohammed Shaham — Creative AI Frontend Developer
 
-Personal portfolio for a frontend developer in Kottakkal, Kerala. The portfolio presents AI engineering as a future direction. The site includes four case studies, two smaller concepts, an interactive development workflow and personal photographs.
+Version 2 of the personal portfolio for a frontend developer in Kottakkal, Kerala. It includes four case studies, two planned concepts, an interactive development workflow and personal photography. AI engineering is a future direction.
 
-[Dark desktop](docs/screenshots/hero-1440.png) · [Light desktop](docs/screenshots/hero-light-1440.png) · [Dark mobile](docs/screenshots/hero-390.png) · [Light mobile](docs/screenshots/hero-light-390.png) · [Project showcase](docs/screenshots/work-1440.png)
+[Version 2 screenshots](docs/screenshots/v2/) · [Dark desktop](docs/screenshots/v2/dark-1440/hero.webp) · [Light mobile](docs/screenshots/v2/light-390/hero.webp) · [Project showcase](docs/screenshots/v2/dark-1440/work.webp)
 
 ## Local development
 
@@ -29,9 +29,9 @@ src/
   components/
     layout/     navigation and theme controls
     motion/     signature opening and scroll effects
-    ui/         common actions, signature, project artwork
+    ui/         common actions, signature, screenshot previews
   data/         identity, content, visibility and media paths
-  hooks/        motion loading and cleanup
+    hooks/        route scroll position and motion lifecycle
   pages/        home and project case studies
   sections/     editorial content, showcase and lightbox
   styles/       layout, themes, learning sections and projects
@@ -60,10 +60,10 @@ React, React Router and Vite handle the application. Tailwind utilities compleme
 
 ### Add project screenshots and live URLs
 
-1. Put real screenshots under `public/images/projects/`. Use WebP or AVIF where practical. Redact account details, credentials and private data. A wide first image fits the cover best.
-2. In the relevant record in `projects.js`, add objects with `src` and descriptive `alt` to `images`. Use a public path beginning with `/images/projects/`. The first entry automatically replaces the labelled poster in both the showcase and case study. Subsequent images appear below the case-study notes.
-3. Fill `live` with the working HTTPS deployment and `github` with the public repository. Empty strings hide the corresponding links. The league has no supplied deployment or repository. Its summary is limited to the author's supplied scope.
-4. Confirm feature descriptions against the implementation. The groups are `featured`, `building` and `concept`. Records with a unique `slug` have a route at `/work/<slug>`. Concepts currently have no detail routes.
+1. Put real desktop and mobile screenshots under `public/images/projects/`. WebP or AVIF works well. Remove private account details and credentials from captures.
+2. Set `screens.desktop` and `screens.mobile` in the relevant record in `projects.js`. Each takes `{ src, alt, width, height }`. Set `screens.details` to an array of additional screenshots, with optional `caption`. Those appear below the case-study notes.
+3. Optionally set `previewColor` to a background hex color from the application. Set `github` and `live` to confirmed public URLs. Empty links and optional case-study fields are hidden. An empty screenshot slot displays its pending label.
+4. Add verified role, flow and evidence to the optional `role`, `flow` and `study` fields as available. The groups are `featured`, `building` and `concept`. Records with a unique `slug` have a route at `/work/<slug>`. The first featured project is the flagship.
 
 ### Resume and certificates
 
@@ -74,18 +74,18 @@ React, React Router and Vite handle the application. Tailwind utilities compleme
 
 - The three personal originals and the edited hero are in `public/images/profile/`. The hero is an AI-assisted monochrome variation of the outdoor photo. The full-body photograph remains available in the gallery. To change the hero, replace the two hero assets or point `photos.hero` to a different local pair and update its alt text. Review the mobile and desktop crops.
 - The hero has a 640px wide small version and a 1122px main image. The professional portrait uses 560px and 1107px widths. The gallery uses 560px and 960px widths. Update width descriptors when exporting different sizes. Preserve the aspect ratio and remove location metadata from new photos.
-- Add personal pictures to `public/images/gallery/` and append entries with `title`, `src`, `alt` and optional `small` to `gallery.js`. The order determines gallery and lightbox order. Full color is retained inside the viewer.
+- Add coding, football or lifestyle photos to `public/images/gallery/` and append entries with `title`, `src`, `alt`, `width` and `height` to `gallery.js`. Optional `small` and `smallWidth` enable responsive loading. Add a dedicated education photo to the Betterinu entry in `journey.js` using `photo: { src, alt, width, height }`. The lightbox displays the original photo colors.
 - The public mark is a custom SVG variation of the supplied handwriting. Change `profile.signature.viewBox` and its `strokes` in pen order to revise it. Use brand artwork instead of a private signing specimen. See [image sources and prompts](docs/imagery.md).
 
 ### Themes, motion and accessibility
 
 The inline theme bootstrap in `index.html` checks local storage and then system preference before paint. The theme toggle persists `theme` across visits. Color values and layout rules live in `src/styles/base.css`. The native scrolling system respects reduced motion. The intro skips direct anchors and uses the session storage key `brand-intro`. A fresh session plays the multi-stroke signature followed by the masked hero reveal, finishing at 1.42 seconds.
 
-GSAP and ScrollTrigger load on first scroll or direct anchor navigation. IntersectionObserver triggers one-time text and image reveals. The gallery uses a native modal dialog with arrow keys, Escape, swipe and focus return. Clipboard access requires localhost or HTTPS. The email link is available independently.
+GSAP and ScrollTrigger load on first scroll or direct anchor navigation. IntersectionObserver triggers a small reveal for previews that are still below the viewport. The gallery uses a native modal dialog with arrow keys, Escape, swipe and focus return. The workflow supports arrow navigation. Clipboard access requires localhost or HTTPS.
 
 ## Deployment
 
-1. Set `site.origin` to the real HTTPS origin without a trailing slash for absolute Open Graph links. Vite builds the title, description and sharing metadata from the profile. No domain is assumed by default.
+1. Set `site.origin` to the real HTTPS origin without a trailing slash for absolute Open Graph and canonical links. Vite emits page-specific HTML metadata for the homepage and each case study.
 2. Run lint and build. Deploy **only `dist/`** at the site root. No server-side API or secret is needed. All files in `public/` are copied into the build.
-3. Serve static files first, then rewrite unrecognized page paths to `/index.html` with HTTP 200. The included `public/_redirects` handles this on Netlify.
+3. Serve static files first. Map `/work/<slug>` to `/work/<slug>.html`, then fall back to `/index.html` for other application routes. The included `public/_redirects` handles this on Netlify. Update those entries when adding or renaming case study routes.
 4. Test direct refreshes on `/work/betterinu-football-league`, `/work/netflix-clone`, `/work/user-admin` and `/work/sportify`. Confirm project and contact destinations, copy email, lightbox controls, theme persistence and reduced motion on the deployed site.

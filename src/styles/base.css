@@ -35,7 +35,7 @@
     background-color 0.25s,
     color 0.25s;
   --header: clamp(76px, 6.5vw, 110px);
-  --pad: clamp(74px, 9vw, 175px);
+  --pad: clamp(56px, 6.2vw, 122px);
   font-family: Manrope, Arial, sans-serif;
   color: var(--white);
   font-weight: 500;
@@ -93,6 +93,7 @@ button svg {
   left: 12px;
   top: 12px;
   transform: translateY(-150%);
+  clip-path: inset(50%);
   z-index: 100;
   background: white;
   color: black;
@@ -100,6 +101,7 @@ button svg {
 }
 .skip:focus {
   transform: none;
+  clip-path: none;
 }
 .mono {
   font:
@@ -156,17 +158,17 @@ button svg {
 .big-title,
 .section-title {
   font:
-    800 clamp(40px, 6vw, 128px)/0.99 Inter,
+    755 clamp(34px, 5.05vw, 100px)/1.01 Inter,
     sans-serif;
   letter-spacing: -0.055em;
-  margin: 0.55em 0 0.95em;
-  text-transform: uppercase;
+  margin: 0 0 0.45em;
   text-wrap: balance;
 }
 .big-title {
   font-size: clamp(45px, 10vw, 200px);
   font-weight: 900;
   margin: 0.32em 0 0.55em;
+  text-transform: uppercase;
 }
 .section-title {
   max-width: 16em;
@@ -230,8 +232,8 @@ button svg {
 }
 .opening path {
   stroke-dasharray: 1;
-  animation: draw calc(0.86s / var(--total)) ease-out calc(var(--stroke) * 0.62s / var(--total))
-    both;
+  animation: draw calc(0.86s / var(--total)) ease-out
+    calc(var(--stroke) * 0.62s / var(--total)) both;
 }
 .opening {
   animation: unveil 0.21s 0.7s both;
@@ -247,6 +249,19 @@ button svg {
 }
 .opening + .hero .hero-detail {
   animation: fade 0.36s 1.05s both;
+}
+.opening + .hero .hero-photo img {
+  animation: portrait-enter 0.74s 0.68s cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+@keyframes portrait-enter {
+  from {
+    opacity: 0.82;
+    scale: 1.045;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }
 @keyframes draw {
   from {
@@ -432,24 +447,24 @@ button svg {
   z-index: -2;
 }
 [data-theme='light'] .hero-photo img {
-  filter: grayscale(1) brightness(1.14);
+  filter: grayscale(1) brightness(1.18) contrast(0.86);
 }
 [data-theme='light'] .hero-photo:after {
   background:
     linear-gradient(
       90deg,
       var(--black) 0%,
-      rgba(244, 244, 242, 0.97) 18%,
-      rgba(244, 244, 242, 0.65) 35%,
-      transparent 58%
+      rgba(244, 244, 242, 0.97) 20%,
+      rgba(244, 244, 242, 0.72) 42%,
+      transparent 68%
     ),
     linear-gradient(
       0deg,
       var(--black) 0%,
-      rgba(244, 244, 242, 0.93) 8%,
-      transparent 27%,
-      transparent 84%,
-      rgba(244, 244, 242, 0.88) 100%
+      rgba(244, 244, 242, 0.76) 10%,
+      transparent 38%,
+      transparent 72%,
+      rgba(244, 244, 242, 0.78) 100%
     );
 }
 [data-theme='light'] :is(.hero, .contact):before {
@@ -475,11 +490,22 @@ button svg {
   white-space: nowrap;
   padding-right: 0.09em;
 }
-.bolt {
+.hero-mark {
   display: inline-block;
-  width: 0.71em;
-  margin-left: 0.14em;
-  color: var(--accent);
+  width: 0.44em;
+  margin-left: 0.19em;
+  height: 0.51em;
+  background: var(--accent);
+  clip-path: polygon(
+    52% 0,
+    73% 0,
+    41% 44%,
+    100% 44%,
+    48% 100%,
+    27% 100%,
+    59% 56%,
+    0 56%
+  );
 }
 .identity,
 .caption {
@@ -650,7 +676,7 @@ button svg {
     font-size: 10vw;
   }
   .section-title {
-    font-size: 9.8vw;
+    font-size: clamp(31px, 8vw, 57px);
   }
   .hero {
     --crop: clamp(max(236px, 55vw), calc(100svh - 65vw - 194px), 65vh);
@@ -661,7 +687,13 @@ button svg {
     width: 100%;
     height: calc(var(--crop) + 70px);
     inset: 28px 0 auto;
-    mask-image: linear-gradient(0deg, transparent, black 23%, black 85%, transparent);
+    mask-image: linear-gradient(
+      0deg,
+      transparent,
+      black 23%,
+      black 85%,
+      transparent
+    );
   }
   .hero-photo img {
     object-position: 50% 12%;
@@ -681,9 +713,9 @@ button svg {
       0deg,
       var(--black) 0%,
       rgba(244, 244, 242, 0.88) 24%,
-      transparent 55%,
+      transparent 52%,
       transparent 74%,
-      rgba(244, 244, 242, 0.98) 100%
+      rgba(244, 244, 242, 0.85) 100%
     );
   }
   .hero h1 {

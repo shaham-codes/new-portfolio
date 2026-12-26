@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Expand, X } from 'lucide-react'
 import { gallery, interests } from '../data/gallery'
-import { Arrows, Tag } from '../components/ui/Elements'
+import { Arrows } from '../components/ui/Elements'
 
 export default function Gallery() {
   const [current, setCurrent] = useState(0)
@@ -17,52 +17,69 @@ export default function Gallery() {
     dialog.current.showModal()
   }
   return (
-    <section className="gallery block-pad">
+    <section
+      className="gallery block-pad"
+      id="gallery"
+      aria-labelledby="gallery-title"
+    >
       <div className="shell">
-        <Tag>Personal photographs</Tag>
-        <h2 className="big-title" data-rise>
-          Life beyond the screen.
-        </h2>
+        <div className="gallery-heading">
+          <h2 className="section-title" id="gallery-title">
+            Beyond the screen
+          </h2>
+          <ul className="interests" aria-label="Interests">
+            {interests.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </div>
         <div className="photos">
           {gallery.map((item, i) => (
             <button
               key={item.title}
               onClick={() => open(i)}
-              aria-label={'0' + (i + 1) + ' / ' + item.title + ' — View image'}
+              aria-label={'View photo: ' + item.title}
               aria-haspopup="dialog"
             >
-              <span data-clip>
+              <span>
                 <img
                   loading="lazy"
                   src={item.src}
                   alt={item.alt}
-                  srcSet={item.small ? item.small + ' 560w, ' + item.src + ' 960w' : undefined}
-                  sizes="(max-width:760px) 86vw, 46vw"
+                  srcSet={
+                    item.small && item.smallWidth && item.width
+                      ? item.small +
+                        ' ' +
+                        item.smallWidth +
+                        'w, ' +
+                        item.src +
+                        ' ' +
+                        item.width +
+                        'w'
+                      : undefined
+                  }
+                  sizes="(max-width:760px) 48vw, 49vw"
+                  width={item.width}
+                  height={item.height}
                   data-parallax
                 />
               </span>
               <span className="mono flex items-center justify-between">
-                0{i + 1} / {item.title}
+                {item.title}
                 <Expand size={16} />
               </span>
             </button>
           ))}
-        </div>
-        <div className="interests" data-rise>
-          <span className="mono">Interests</span>
-          <ul>
-            {interests.map((text) => (
-              <li key={text}>{text}</li>
-            ))}
-          </ul>
         </div>
       </div>
       <dialog
         ref={dialog}
         aria-label="Photo viewer"
         onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') step(1)
-          if (e.key === 'ArrowLeft') step(-1)
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault()
+            step(e.key === 'ArrowRight' ? 1 : -1)
+          }
         }}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close()
@@ -84,7 +101,14 @@ export default function Gallery() {
             if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1)
           }}
         >
-          <img key={photo.src} loading="lazy" src={photo.src} alt={photo.alt} />
+          <img
+            key={photo.src}
+            loading="lazy"
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+          />
           <figcaption>
             <span aria-live="polite" className="mono">
               0{current + 1} / {photo.title}

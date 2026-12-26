@@ -1,19 +1,44 @@
-import { ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Monitor, Smartphone } from 'lucide-react'
 
-// A graphic cover always identifies itself as a placeholder, never an app screen.
-function Poster({ project }) {
+function Device({ image, mobile, eager }) {
+  const [failed, setFailed] = useState(false)
+  const Icon = mobile ? Smartphone : Monitor
   return (
-    <div className="project-poster" data-poster={project.slug} aria-hidden="true">
-      <div className="poster-art">
-        {project.slug === 'betterinu-football-league' && (
-          <svg viewBox="0 0 720 460" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M2 2H718V458H2Z M360 2V458 M2 101H126V359H2 M2 173H45V287H2 M718 101H594V359H718 M718 173H675V287H718 M126 176A68 68 0 0 1 126 284 M594 176A68 68 0 0 0 594 284" />
-            <circle cx="360" cy="230" r="68" />
-          </svg>
+    <div
+      className={
+        'project-device ' + (mobile ? 'device-mobile' : 'device-desktop')
+      }
+    >
+      {!mobile && (
+        <div className="device-bar" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+      )}
+      <div className="device-screen">
+        {image && !failed ? (
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <div className="device-placeholder">
+            <Icon
+              aria-hidden="true"
+              size={mobile ? 17 : 23}
+              strokeWidth={1.4}
+            />
+            <span>{mobile ? 'Mobile' : 'Desktop'} screenshot pending</span>
+          </div>
         )}
       </div>
-      <span className="poster-type">{project.poster}</span>
-      <span className="poster-caption mono">Preview placeholder</span>
     </div>
   )
 }
@@ -27,31 +52,47 @@ export function ProjectLinks({ project }) {
           href={project.github}
           aria-label={'GitHub repository for ' + project.name}
         >
-          GitHub <ArrowUpRight size={18} />
+          GitHub <ArrowUpRight size={17} />
         </a>
       )}
       {project.live && (
         <a
           className="inline-action"
           href={project.live}
-          aria-label={'Live project ' + project.name}
+          aria-label={'Live demo for ' + project.name}
         >
-          Live project <ArrowUpRight size={18} />
+          Live demo <ArrowUpRight size={17} />
         </a>
       )}
     </>
   )
 }
 
-export default function Preview({ project, eager = false }) {
-  const image = project.images[0]
+export default function Preview({ project, eager = false, compact = false }) {
+  const desktop = project.screens?.desktop || project.images?.[0]
+  const mobile = project.screens?.mobile
   return (
-    <div className="preview">
-      {image ? (
-        <img src={image.src} alt={image.alt} loading={eager ? 'eager' : 'lazy'} />
-      ) : (
-        <Poster project={project} />
-      )}
+    <div
+      className={
+        'preview' +
+        (compact ? ' preview-compact' : '') +
+        (desktop || mobile ? ' has-media' : '')
+      }
+      style={
+        project.previewColor
+          ? { '--preview-color': project.previewColor }
+          : undefined
+      }
+    >
+      <div className="device-layout" data-reveal={eager ? undefined : ''}>
+        <Device key={desktop?.src || 'desktop'} image={desktop} eager={eager} />
+        <Device
+          key={mobile?.src || 'mobile'}
+          image={mobile}
+          eager={eager}
+          mobile
+        />
+      </div>
     </div>
   )
 }

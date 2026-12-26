@@ -1,441 +1,362 @@
-/* Alternating still lifes. The same black studio frame is visible on light paper. */
-.practices article {
+.capabilities {
+  background: var(--black);
+}
+.capabilities .section-title {
+  margin-bottom: clamp(20px, 3vw, 48px);
+}
+.practices {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 36px);
 }
-.practices article + article {
-  margin-top: clamp(64px, 6vw, 114px);
-}
-.practices article:nth-child(even) .practice-visual {
-  grid-column: 2;
-  grid-row: 1;
-}
-.practice-visual {
-  aspect-ratio: 1;
-  width: 89%;
-  margin: auto;
-  background: #080808;
-  display: grid;
-  place-items: center;
-}
-.practice-visual img,
-.practice-visual svg {
-  width: 93%;
-  transition: scale 0.65s ease;
-}
-.practice-visual img {
-  mask-image: radial-gradient(ellipse closest-side, black 72%, transparent 114%);
-}
-.practices article:hover :is(.practice-visual img, .practice-visual svg) {
-  scale: 1.025;
-}
-.practice-copy {
-  width: 88%;
-  margin-inline: auto;
-}
-.practice-copy h2 {
-  font:
-    800 min(4.25vw, 85px)/0.97 Inter,
-    sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -0.061em;
-  margin: 0.45em 0;
-  max-width: 9em;
-}
-.practice-copy p,
-.milestones li p,
-.practice-git p,
-.credentials p {
-  max-width: 34em;
-  font-size: clamp(16px, 1.34vw, 25px);
-  color: var(--gray);
-  line-height: 1.62;
-}
-.practice-copy ul {
-  margin-top: 2.4em;
-  padding-top: 1.35em;
-  border-top: 1px solid var(--line);
-}
-
-/* Grouped technical index. */
-.tool-index,
-.tool-index ol > li,
-.horizon,
-.horizon li,
-.practice-git article {
-  border-top: 1px solid var(--line);
-}
-.tool-index ol > li {
-  display: grid;
-  align-items: start;
-  gap: 3%;
-  grid-template-columns: 5% 33% 1fr;
-  padding-block: clamp(22px, 2.45vw, 48px);
-}
-.tool-index li span,
-.horizon li span,
-.practice-git article span {
-  color: var(--gray);
-}
-.tool-index li span {
-  padding-top: 0.38em;
-}
-.tool-index h3,
-.horizon li,
-.milestones h3,
-.credentials h3,
-.practice-git h3 {
-  font:
-    675 clamp(20px, 1.82vw, 38px)/1.23 Inter,
-    sans-serif;
-  letter-spacing: -0.04em;
-}
-.tool-index h3 {
-  display: flex;
-  gap: 0.75em;
-  align-items: baseline;
-  text-wrap: balance;
-}
-.tool-index h3 svg {
-  width: 0.9em;
-  height: 0.9em;
-  translate: 0 0.06em;
-  stroke-width: 1.7;
-}
-.tool-index ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35em 0;
-  font-size: clamp(16px, 1.43vw, 27px);
-}
-.tool-index ul li {
-  transition: color 0.2s;
-  display: flex;
-  align-items: center;
-}
-.tool-index ul li:not(:last-child)::after {
-  content: '';
-  width: 0.18em;
-  height: 0.18em;
-  margin-inline: 0.86em;
-  background: var(--gray);
-}
-@media (hover: hover) {
-  .tool-index ul:hover li:not(:hover) {
-    color: var(--gray);
-  }
-}
-
-/* A clockwise editorial diagram, with a keyboard-accessible step at each stop. */
-.process,
-.horizon,
-.practice-git,
-.milestone-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 6%;
-}
-.process-title {
-  align-self: end;
-}
-.process h2 {
-  font-size: min(5.55vw, 110px);
-  margin-block: 0.55em;
-}
-.process h2 .mask:nth-child(2) {
-  font-weight: 500;
-}
-.process-title p,
-.horizon p {
-  max-width: 36em;
-  font-size: clamp(17px, 1.46vw, 29px);
-  line-height: 1.6;
-  letter-spacing: -0.02em;
-}
-.process-loop {
-  grid-area: 1 / 2 / 3;
-  align-self: center;
+.practice {
   position: relative;
   display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1;
-  container-type: inline-size;
-}
-.process-loop svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  color: var(--gray);
-}
-.process-loop strong {
-  font:
-    820 6.1cqw/1 Inter,
-    sans-serif;
-  text-align: center;
-  letter-spacing: -0.06em;
-}
-.process-loop ol {
-  position: absolute;
-  inset: 0;
-}
-.process-loop li {
-  position: absolute;
-  transform: translate(-50%, -50%);
-}
-.process-loop button {
-  display: grid;
   align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  font:
-    680 clamp(14px, 3.6cqw, 28px)/1.2 Inter,
-    sans-serif;
-  letter-spacing: -0.045em;
-}
-.process-loop button span {
-  display: block;
-  padding: 0.34em 0.52em;
-  background: var(--paper);
-  transition:
-    color 0.24s,
-    background 0.24s;
-}
-.process-loop button:hover span {
-  text-decoration: underline;
-  text-underline-offset: 0.23em;
-}
-.process-loop button[aria-pressed='true'] span {
-  color: var(--paper);
-  background: var(--ink);
-}
-#process-note {
+  min-width: 0;
+  isolation: isolate;
+  background: var(--secondary);
   border-top: 1px solid var(--line);
-  margin-top: clamp(26px, 2.7vw, 60px);
-  padding-top: clamp(18px, 1.5vw, 32px);
 }
-#process-note p {
+.practice.visual-lead {
+  grid-row: span 2;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+}
+.practice.visual-lead .practice-visual {
+  width: 83%;
+  max-width: 490px;
+  margin-inline: auto;
+  align-self: center;
+}
+.practice.split-right {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+}
+.practice.split-right .practice-visual {
+  grid-row: 1;
+  grid-column: 2;
+}
+.practice.split-right .practice-copy {
+  grid-row: 1;
+  grid-column: 1;
+}
+.practice.split-left {
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr);
+}
+.practice-visual {
+  min-width: 0;
+  mix-blend-mode: screen;
+}
+.practice-visual img {
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(ellipse, black 37%, #000d 56%, transparent 74%);
+}
+[data-theme='light'] .practice-visual {
+  mix-blend-mode: multiply;
+}
+[data-theme='light'] .practice-visual img {
+  filter: invert(1) contrast(0.83) brightness(1.16);
+}
+.practice-copy {
+  position: relative;
+  padding: clamp(14px, 2.5vw, 47px);
+}
+.practice-copy h3 {
+  font:
+    740 clamp(23px, 3.5vw, 57px)/1.04 Inter,
+    sans-serif;
+  letter-spacing: -0.06em;
+  margin-bottom: 0.34em;
+  text-wrap: balance;
+}
+.practice-copy p:not(.mono) {
+  max-width: 41ch;
+  color: var(--body);
+  line-height: 1.5;
+}
+.practice-copy .mono {
   color: var(--gray);
-  font-size: clamp(16px, 1.2vw, 24px);
-  line-height: 1.6;
-  min-height: 4.8em;
-  margin-top: 0.65em;
-  max-width: 40em;
-  animation: example-in 0.25s ease-out;
+  margin-top: 15px;
 }
-@keyframes example-in {
-  from {
-    opacity: 0.4;
-    translate: 0 0.2em;
-  }
+.tool-index {
+  background: var(--secondary);
 }
-
-/* Open-source work and optional credentials. */
-.practice-git {
+.skills-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.skills-heading h2 {
+  margin: 0;
+}
+.skills-heading .inline-action {
+  white-space: nowrap;
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr);
+  gap: 20px 5%;
+}
+.skills-list > li {
+  display: grid;
+  grid-template-columns: minmax(148px, 0.82fr) minmax(0, 1fr);
+  gap: 6px 18px;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+.skills-list h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    680 clamp(15px, 1.45vw, 22px)/1.25 Inter,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.skills-list h3 svg {
+  color: var(--gray);
+  stroke-width: 1.5;
+}
+.skills-list ul,
+.skills-list ul li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
   align-items: center;
 }
-.practice-git h2,
-.horizon h2 {
-  margin-block: 0.5em;
+.skills-list ul li {
+  gap: 5px;
+  color: var(--body);
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
-.practice-git article {
-  padding-block: 1.5em;
+.tool-logo {
+  width: 14px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  background: currentColor;
+  mask: var(--tool-logo) center / contain no-repeat;
 }
-.practice-git h3,
-.credentials h3 {
-  margin-block: 0.45em;
-  font-size: clamp(23px, 2.55vw, 48px);
+.practice-git {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.practice-git h3 {
+  font:
+    730 clamp(23px, 3vw, 44px)/1.06 Inter,
+    sans-serif;
+  letter-spacing: -0.055em;
+  margin: 0.35em 0;
+}
+.practice-git p:not(.mono) {
+  color: var(--body);
+}
+.practice-git .inline-action {
+  margin-top: 9px;
+}
+.repo-name {
+  font:
+    0.78rem/1.4 Plex,
+    monospace;
   overflow-wrap: anywhere;
 }
-.practice-git article a,
-.credentials a {
-  margin-top: 1em;
+.credentials {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 16px;
 }
-.credentials img {
+.process {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(26px, 6vw, 100px);
+  align-items: start;
+}
+.process-title h2 {
+  margin-block: 0.2em 0.38em;
+}
+.process-title p:not(.mono) {
+  max-width: 50ch;
+  line-height: 1.55;
+}
+.workflow-example {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.workflow-example .mono {
+  color: var(--gray);
+  margin-bottom: 6px;
+}
+.process-controls ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.process-controls li button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   width: 100%;
-  max-width: 560px;
+  min-height: 45px;
+  padding: 5px 9px;
+  text-align: left;
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 780;
 }
-
-/* The film strip keeps the selected milestone in view on wide screens. */
+.process-controls li button .mono {
+  font-size: 0.66rem;
+}
+.process-controls li button:hover {
+  border-color: var(--ink);
+}
+.process-controls li button[aria-pressed='true'] {
+  color: #f5f5f4;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.process-panel {
+  position: relative;
+  margin-top: 12px;
+  background: #dddeda;
+  border-top: 3px solid var(--ink);
+  min-height: 196px;
+  padding: clamp(16px, 2.4vw, 37px);
+}
+.process-note {
+  animation: editorial-note 0.24s ease-out both;
+}
+@keyframes editorial-note {
+  from {
+    opacity: 0.65;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.process-note h3 {
+  font:
+    750 clamp(28px, 4.2vw, 67px)/1 Inter,
+    sans-serif;
+  letter-spacing: -0.055em;
+  margin-bottom: 0.23em;
+}
+.process-note p {
+  max-width: 57ch;
+  min-height: 4.4em;
+  line-height: 1.5;
+}
+.process-arrows {
+  display: flex;
+  justify-content: end;
+  gap: 8px;
+  margin-top: 10px;
+}
 .milestones {
   background: var(--secondary);
 }
 .milestone-grid {
-  align-items: start;
-  gap: 0 9%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(22px, 6vw, 100px);
 }
-.milestone-strip {
-  position: sticky;
-  top: calc(var(--header) + 7vh);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(8px, 1vw, 16px);
-  height: min(41vw, 66vh, 780px);
+.milestone-grid h2 {
+  margin-block: 0.22em 0;
 }
-.milestone-strip div {
-  min-height: 0;
-  flex: 1;
-  opacity: 0.6;
-  overflow: hidden;
-  transition:
-    flex-grow 0.58s ease,
-    opacity 0.48s;
-}
-.milestone-strip .lit {
-  flex-grow: 2.2;
-  opacity: 1;
-}
-.milestones img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1);
-}
-.milestones ol > li {
-  position: relative;
-  padding: 0 0 clamp(36px, 4vw, 88px) clamp(26px, 2.8vw, 64px);
+.milestone-grid ol {
   border-left: 1px solid var(--line);
 }
-.milestones ol > li:last-child {
-  border-color: transparent;
-  padding-bottom: 0;
+.milestone-grid li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(86px, 0.35fr) minmax(0, 1fr);
+  gap: 8px 13px;
+  padding: 14px 0 16px 17px;
+  border-bottom: 1px solid var(--line);
 }
-.milestones ol > li::before {
+.milestone-grid li::before {
   content: '';
   position: absolute;
-  left: -6px;
-  top: 4px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--gray);
-  transition:
-    scale 0.3s,
-    background 0.3s;
-}
-.milestones ol > .lit::before {
   background: var(--accent);
-  scale: 1.38;
+  width: 7px;
+  height: 7px;
+  top: 20px;
+  left: -4px;
 }
-.milestones li img {
-  display: none;
-}
-.milestones button {
-  display: block;
-  min-height: 44px;
-  text-align: left;
-  color: var(--gray);
-  letter-spacing: inherit;
-}
-.milestones .lit button,
-.milestones button:hover {
-  color: var(--white);
-}
-.milestones button span {
-  display: block;
-  margin-bottom: 1em;
-}
-.milestones li p {
-  margin-top: 0.55em;
-  font-size: clamp(16px, 1.19vw, 25px);
-}
-.milestones ul {
-  margin-top: 1em;
-  list-style: square;
-  padding-left: 1.2em;
-  font-size: clamp(15px, 1.09vw, 22px);
-  line-height: 1.85;
-}
-.milestones ul li::marker {
+.milestone-grid li > .mono {
   color: var(--gray);
 }
-.milestone-quote {
-  border-top: 1px solid var(--line);
-  margin-top: clamp(52px, 6vw, 130px);
-  padding-top: 1.05em;
+.milestone-grid h3 {
   font:
-    550 clamp(30px, 4.2vw, 80px)/1.09 Inter,
+    690 clamp(17px, 2vw, 29px)/1.12 Inter,
     sans-serif;
-  letter-spacing: -0.055em;
-  text-wrap: balance;
+  letter-spacing: -0.035em;
+  margin-bottom: 5px;
 }
-
-.horizon li {
-  display: flex;
-  align-items: baseline;
-  gap: 1.2em;
-  padding-block: 0.8em;
-  font-weight: 600;
+.milestone-grid li div p {
+  color: var(--body);
+  line-height: 1.5;
+}
+.milestone-grid img {
+  width: min(100%, 440px);
+  margin-top: 12px;
+}
+@media (max-width: 1050px) {
+  .process-controls ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .practice-copy {
+    padding: 13px;
+  }
+  .practice-copy p:not(.mono) {
+    font-size: 0.91rem;
+  }
 }
 @media (max-width: 760px) {
-  .practices article,
+  .practices,
+  .process,
   .milestone-grid,
-  .horizon,
-  .practice-git,
-  .process {
-    display: block;
+  .skills-grid {
+    grid-template-columns: 1fr;
   }
-  .practice-visual {
-    width: min(91%, 450px);
-    margin-bottom: 30px;
+  .practice.visual-lead {
+    grid-row: auto;
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
   }
-  .practice-copy {
+  .practice.visual-lead .practice-visual {
     width: 100%;
   }
-  .practice-copy h2 {
-    font-size: min(10.2vw, 64px);
+  .practice-copy .mono {
+    margin-top: 8px;
   }
-  .tool-index ol > li {
-    grid-template-columns: auto 1fr;
-    gap: 14px 20px;
-  }
-  .tool-index ul {
-    grid-column: 1/-1;
-  }
-  .tool-index ul li:not(:last-child)::after {
-    margin-inline: 0.6em;
-  }
-  .process h2 {
-    font-size: 11.3vw;
-    margin-block: 0.65em;
-  }
-  .process-loop {
-    max-width: 450px;
-    margin: auto;
-  }
-  #process-note {
-    margin-top: 0;
-  }
-  #process-note p {
-    min-height: 6.4em;
-  }
-  .practice-git article,
-  .horizon ol {
-    margin-top: 32px;
-  }
-  .practice-git article {
-    padding-bottom: 0;
-  }
-  .milestone-strip {
-    display: none;
-  }
-  .milestones ol > li {
-    margin-left: 6px;
-    padding-left: 22px;
-  }
-  .milestones li img {
+}
+@media (max-width: 520px) {
+  .skills-heading {
     display: block;
-    margin-bottom: 20px;
-    aspect-ratio: 2.3;
-    height: auto;
-    opacity: 0.68;
-    transition: opacity 0.4s;
   }
-  .milestones .lit img {
-    opacity: 1;
+  .skills-list > li {
+    grid-template-columns: 1fr;
   }
-  .milestone-quote {
-    font-size: 8.4vw;
+  .practice-copy {
+    padding-inline: 8px;
+  }
+  .practice-copy h3 {
+    font-size: clamp(19px, 6vw, 31px);
+  }
+  .practice-copy p:not(.mono) {
+    font-size: 0.87rem;
+  }
+  .practice-copy .mono {
+    font-size: 0.62rem;
   }
 }

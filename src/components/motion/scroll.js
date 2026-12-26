@@ -6,50 +6,49 @@ gsap.registerPlugin(ScrollTrigger)
 export function startMotion() {
   const media = gsap.matchMedia()
   media.add('(prefers-reduced-motion: no-preference)', (context) => {
-    // Only prepare elements near the viewport. Content remains readable if JS motion fails.
-    context.add('animate', (el) => {
-      const lines = el.querySelectorAll('.mask > span')
-      const options = lines.length
-        ? { yPercent: 105, stagger: 0.09 }
-        : el.hasAttribute('data-clip')
-          ? { clipPath: 'inset(0 100% 0 0)', duration: 0.85 }
-          : { opacity: 0, y: 28 }
-      gsap.from(lines.length ? lines : el, {
-        ease: 'power3.out',
-        duration: 0.72,
-        clearProps: 'transform,opacity,clipPath',
-        ...options,
-      })
+    if (typeof IntersectionObserver === 'undefined') return
+    context.add('reveal', (element) => {
+      gsap.fromTo(
+        element,
+        element.hasAttribute('data-highlight') ? { x: -8 } : { y: 14 },
+        {
+          x: 0,
+          y: 0,
+          duration: 0.54,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        },
+      )
     })
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            observer.unobserve(entry.target)
-            context.animate(entry.target)
-          }
+          if (!entry.isIntersecting) continue
+          observer.unobserve(entry.target)
+          context.reveal(entry.target)
         }
       },
-      { rootMargin: '0px 0px 24px 0px' },
+      { threshold: 0.15 },
     )
+    // Elements already on screen never acquire an entrance state after load.
     document
-      .querySelectorAll('[data-rise],[data-stagger],[data-clip]')
-      .forEach((el) => observer.observe(el))
-    document.querySelectorAll('[data-parallax]').forEach((el) => {
-      gsap.fromTo(
-        el,
-        { yPercent: -5 },
-        {
-          yPercent: 5,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: el.parentElement,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
+      .querySelectorAll('[data-reveal],[data-highlight]')
+      .forEach((element) => {
+        if (element.getBoundingClientRect().top >= window.innerHeight)
+          observer.observe(element)
+      })
+
+    document.querySelectorAll('[data-parallax]').forEach((element) => {
+      gsap.to(element, {
+        yPercent: 3,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: element.parentElement,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
         },
-      )
+      })
     })
     return () => observer.disconnect()
   })

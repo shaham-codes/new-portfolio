@@ -1,8 +1,11 @@
 const name = 'Mohammed Shaham'
-const photo = (id, alt) => ({
+const photo = (id, alt, width, height, smallWidth = 560) => ({
   src: '/images/profile/' + id + '.webp',
   small: '/images/profile/' + id + '-small.webp',
   alt,
+  width,
+  height,
+  smallWidth,
 })
 
 export const profile = {
@@ -28,29 +31,39 @@ export const profile = {
   graduationYear: '2024',
   institute: 'Betterinu, Perinthalmanna',
   caption: "Building for today. Exploring what's next.",
-  get biography() {
-    return [
-      "I'm " +
-        this.name +
-        ', a BCA graduate from ' +
-        this.university +
-        ', based in ' +
-        this.home +
-        '.',
-      "I'm currently developing my software engineering skills at " +
-        this.institute +
-        ', with a focus on frontend development, application logic and AI-assisted development.',
-      "I'm interested in the space where design, engineering and artificial intelligence come together. I enjoy experimenting with new technologies, building interactive experiences and understanding how things work beyond the interface.",
-      'My goal is to grow into an AI engineer, explore generative AI and build products that solve meaningful problems.',
-      "For now, I'm learning, experimenting and building my way forward.",
-    ]
-  },
+  biography: [
+    'I’m ' +
+      name +
+      ', a BCA graduate from Kottakkal, Kerala. At Betterinu in Perinthalmanna, I’m learning software development through practical projects, with a focus on frontend interfaces, application logic and AI-assisted development.',
+    'I enjoy the point where design meets engineering: shaping how an interface feels and understanding what makes it work. I’m working toward AI engineering and want to apply what I learn to products with a clear purpose.',
+  ],
   statement: 'Not there yet. Further than yesterday.',
   photos: {
-    hero: photo('hero', 'Monochrome outdoor portrait of ' + name + ' looking to the right'),
-    outdoor: photo('outdoor', name + ' leaning on a railing in front of palm trees'),
-    portrait: photo('portrait', 'Portrait of ' + name + ' in a black jacket and shirt'),
-    train: photo('train', name + ' wearing headphones by a train window'),
+    hero: photo(
+      'hero',
+      'Monochrome outdoor portrait of ' + name + ' looking to the right',
+      1122,
+      1402,
+      640,
+    ),
+    outdoor: photo(
+      'outdoor',
+      name + ' leaning on a railing in front of palm trees',
+      960,
+      1280,
+    ),
+    portrait: photo(
+      'portrait',
+      'Portrait of ' + name + ' in a black jacket and shirt',
+      1107,
+      1421,
+    ),
+    train: photo(
+      'train',
+      name + ' wearing headphones by a train window',
+      960,
+      1280,
+    ),
   },
   // Separate SVG pen strokes for the public brand mark, in drawing order.
   signature: {

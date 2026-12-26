@@ -33,43 +33,61 @@ function ThemeToggle() {
 }
 
 export default function Header() {
-  const { pathname, hash } = useLocation()
+  const { pathname, key } = useLocation()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
   const [fixed, setFixed] = useState(false)
   const toggle = useRef(null)
+  const nav = useRef(null)
   useEffect(() => {
-    const sections = [...document.querySelectorAll('main [id]')].filter((el) =>
-      navigation.includes(el.id),
-    )
+    const sections = navigation
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+    let frame
     function track() {
+      frame = undefined
       setFixed(window.scrollY > 16)
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const atEnd =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2
       const current = sections.findLast(
         (el) => el.getBoundingClientRect().top < window.innerHeight * 0.4,
       )
-      setActive(atEnd && navigation.includes('contact') ? 'contact' : current?.id || 'home')
+      setActive(
+        atEnd && navigation.includes('contact')
+          ? 'contact'
+          : current?.id || 'home',
+      )
     }
     if (pathname !== '/') {
       setActive('work')
       return
     }
-    const frame = requestAnimationFrame(track)
-    window.addEventListener('scroll', track, { passive: true })
-    window.addEventListener('resize', track)
+    function schedule() {
+      if (frame === undefined) frame = requestAnimationFrame(track)
+    }
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', track)
-      window.removeEventListener('resize', track)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
     }
-  }, [pathname, hash])
+  }, [pathname])
+  useEffect(() => setOpen(false), [key])
+  useEffect(() => {
+    if (open) nav.current.querySelector('a')?.focus()
+  }, [open])
   function close() {
     setOpen(false)
   }
   return (
     <header
       className={
-        'topbar ' + (fixed || open || pathname !== '/' ? 'solid ' : '') + (open ? 'expanded' : '')
+        'topbar ' +
+        (fixed || open || pathname !== '/' ? 'solid ' : '') +
+        (open ? 'expanded' : '')
       }
       onKeyDown={(e) => {
         if (e.key === 'Escape' && open) {
@@ -96,7 +114,7 @@ export default function Header() {
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav id="nav" aria-label="Main navigation">
+        <nav ref={nav} id="nav" aria-label="Main navigation">
           {navigation.map((id) => (
             <Link
               key={id}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Copy, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { profile } from '../data/profile'
@@ -8,6 +8,8 @@ import Signature from '../components/ui/Signature'
 
 export default function Contact() {
   const [status, setStatus] = useState('')
+  const timer = useRef()
+  useEffect(() => () => clearTimeout(timer.current), [])
   const { email } = profile
   async function copy() {
     try {
@@ -16,13 +18,14 @@ export default function Contact() {
     } catch {
       setStatus('Select the address to copy it')
     }
-    setTimeout(() => setStatus(''), 2500)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setStatus(''), 2500)
   }
   return (
     <footer id="contact" className="contact">
       <div className="shell">
         <Tag>Contact</Tag>
-        <h2 className="big-title" data-stagger>
+        <h2 className="big-title">
           {profile.contactHeading.map((line) => (
             <span key={line} className="mask">
               <span>{line}</span>

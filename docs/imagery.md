@@ -11,8 +11,8 @@ The hero uses the built-in ImageGen tool to make a monochrome editorial variatio
 | Background texture | `public/images/profile/light.webp` |
 | Studio objects | `public/images/objects/{computer,system,puzzle}.webp` and their small sizes |
 | Personal brand | SVG geometry in `src/data/profile.js`, rendered by `src/components/ui/Signature.jsx` |
-| Fourth capability illustration | Original inline SVG in `src/sections/IndexSections.jsx` |
-| Project placeholders | Typography and line drawings in `src/components/ui/Preview.jsx` and `src/styles/work.css` |
+| Project previews | Browser and mobile frames in `src/components/ui/Preview.jsx` and `src/styles/work.css` |
+| Technology logos | Monochrome [Simple Icons](https://github.com/simple-icons/simple-icons) artwork in `public/images/tech/` |
 
 The brand variation reinterprets the angled loops and cross strokes from the handwriting screenshot after a quarter turn. The raw signature screenshot is excluded from the site. The short animated version uses the same public paths as the header and footer.
 

@@ -12,11 +12,15 @@ export const site = {
     repositories: true,
     certificates: false,
     gallery: true,
-    vision: true,
     contact: true,
   },
 }
 
-export const navigation = ['home', 'about', 'work', 'journey', 'contact'].filter(
-  (id) => id === 'home' || site.sections[id],
-)
+export const navigation = [
+  'home',
+  'work',
+  'about',
+  'skills',
+  'journey',
+  'contact',
+].filter((id) => id === 'home' || site.sections[id])

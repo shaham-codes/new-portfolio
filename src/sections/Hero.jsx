@@ -11,8 +11,19 @@ export default function Hero() {
       <div className="hero-photo">
         <img
           src={photo.src}
-          srcSet={photo.small + ' 640w, ' + photo.src + ' 1122w'}
-          sizes="(max-width: 760px) 100vw, 56vw"
+          srcSet={
+            photo.small +
+            ' ' +
+            photo.smallWidth +
+            'w, ' +
+            photo.src +
+            ' ' +
+            photo.width +
+            'w'
+          }
+          sizes="(max-width: 760px) 100vw, (max-width: 900px) 65vw, 58vw"
+          width={photo.width}
+          height={photo.height}
           fetchPriority="high"
           alt={photo.alt}
         />
@@ -27,16 +38,7 @@ export default function Hero() {
               <span className="hero-line">
                 {line}
                 {index === 1 && (
-                  <span className="bolt" aria-hidden="true">
-                    <svg viewBox="0 0 112 120" fill="none">
-                      <path
-                        d="M68 6 6 67H51L40 114 106 50H61Z"
-                        stroke="currentColor"
-                        strokeWidth="8.5"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
+                  <span className="hero-mark" aria-hidden="true" />
                 )}
               </span>
             </span>
@@ -62,7 +64,11 @@ export default function Hero() {
           {profile.location}
         </span>
         {navigation[1] && (
-          <Link to={'/#' + navigation[1]} aria-label="Scroll down" className="scroll-link">
+          <Link
+            to={'/#' + navigation[1]}
+            aria-label="Scroll down"
+            className="scroll-link"
+          >
             <ArrowDown size={17} /> Scroll down
           </Link>
         )}
